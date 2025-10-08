@@ -1,0 +1,151 @@
+/* Dashboard Theme – Vibrant Glass Style */
+:root {
+  --primary-color: #4f8cff;
+  --secondary-color: #7a7a7a;
+  --accent-color: #00c2a8;
+  --card-bg: rgba(255, 255, 255, 0.65);
+  --border-radius: 16px;
+  --text-dark: #2e2e2e;
+  --gradient-bg: linear-gradient(135deg, #e8f1ff 0%, #f6f9ff 100%);
+
+  --users-color: #4f8cff;
+  --products-color: #ffb84f;
+  --orders-color: #00c2a8;
+  --revenue-color: #ff4f81;
+}
+
+/* General Page */
+body {
+  background: var(--gradient-bg);
+  color: var(--text-dark);
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Dashboard Header */
+h2 {
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+/* Metric Cards */
+.metric-card {
+  border: none;
+  border-radius: var(--border-radius);
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  padding: 20px;
+  text-align: center;
+  color: #fff;
+}
+
+.metric-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+.metric-card h5 {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: 10px;
+}
+
+.metric-card h3 {
+  font-weight: 700;
+  font-size: 2rem;
+  margin-top: 5px;
+}
+
+/* Individual Card Colors */
+.metric-card.users {
+  background: linear-gradient(135deg, #4f8cff, #6fb1fc);
+}
+.metric-card.products {
+  background: linear-gradient(135deg, #ffb84f, #ffc870);
+}
+.metric-card.orders {
+  background: linear-gradient(135deg, #00c2a8, #33d6b3);
+}
+.metric-card.revenue {
+  background: linear-gradient(135deg, #ff4f81, #ff7a9e);
+}
+
+/* Card Icons */
+.metric-card i {
+  font-size: 2.2rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 8px;
+}
+
+/* Status Cards */
+.status-card {
+  border-radius: var(--border-radius);
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+.status-card:hover {
+  transform: scale(1.03);
+}
+.status-card.completed { background: #d4edda; color: #155724; }
+.status-card.inprogress { background: #d1ecf1; color: #0c5460; }
+.status-card.pending { background: #fff3cd; color: #856404; }
+.status-card.cancelled { background: #f8d7da; color: #721c24; }
+
+/* Tables */
+.table {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+.table th {
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+}
+.table tbody tr:hover {
+  background: rgba(79, 140, 255, 0.08);
+}
+
+/* Chart Container */
+.chart-container {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border-radius: var(--border-radius);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .metric-card, .status-card, .chart-container {
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .metric-card h3 {
+    font-size: 1.6rem;
+  }
+  .metric-card h5 {
+    font-size: 0.85rem;
+  }
+}
+
+.top-customers-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(14px);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}

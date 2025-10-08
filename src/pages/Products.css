@@ -1,0 +1,121 @@
+/* Root variables for consistent styling */
+:root {
+  --primary-color: #4fc3f7;
+  --secondary-color: #6c757d;
+  --success-color: #28a745;
+  --warning-color: #ffc107;
+  --danger-color: #dc3545;
+  --card-bg: #ffffff;
+  --card-shadow: rgba(0, 0, 0, 0.08);
+  --border-radius: 10px;
+}
+
+/* Container adjustments */
+.products-page {
+  padding: 2rem 1rem;
+  min-height: 100vh;
+  background-color: #f4f6f9;
+}
+
+/* Page title */
+h2 {
+  color: var(--primary-color);
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Cards */
+.card {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 15px var(--card-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px var(--card-shadow);
+}
+
+/* Card titles */
+.card-title {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+/* Form inputs */
+.form-control {
+  border-radius: var(--border-radius);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 0.2rem rgba(79, 195, 247, 0.25);
+  border-color: var(--primary-color);
+}
+
+/* Buttons */
+button {
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+/* Table styles */
+.table {
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  background-color: var(--card-bg);
+  box-shadow: 0 4px 15px var(--card-shadow);
+}
+
+.table th {
+  background-color: var(--primary-color);
+  color: #fff;
+  font-weight: 600;
+}
+
+.table td, .table th {
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background-color: rgba(79, 195, 247, 0.1);
+}
+
+/* Image previews */
+img {
+  border-radius: var(--border-radius);
+  object-fit: cover;
+}
+
+/* Pagination container */
+.pagination {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pagination li a {
+  color: var(--primary-color);
+  border-radius: var(--border-radius);
+  transition: all 0.2s ease;
+}
+
+.pagination li a:hover,
+.pagination li.active a {
+  background-color: var(--primary-color);
+  color: #fff;
+  box-shadow: 0 4px 15px var(--card-shadow);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .card {
+    margin-bottom: 1rem;
+  }
+}

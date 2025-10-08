@@ -1,0 +1,122 @@
+:root {
+    --sidebar-bg: #1f2937;
+    --sidebar-text: #f5f5f5;
+    --sidebar-hover: #4f46e5;
+    --primary-color: #6366f1;
+    --content-bg: #f9fafb;
+    --card-bg: #ffffff;
+    --card-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+  }
+  
+  .layout-container {
+    display: flex;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  .sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background-color: var(--sidebar-bg);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    box-shadow: 4px 0 12px rgba(0,0,0,0.2);
+    transition: var(--transition);
+  }
+  
+  .sidebar-title {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 50px;
+  }
+  
+  .nav-item {
+    color: var(--sidebar-text) !important;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+  }
+  
+  .nav-item:hover {
+    background: var(--sidebar-hover);
+    color: #fff !important;
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  
+  .nav-item.active {
+    background: var(--primary-color);
+    color: #fff !important;
+    box-shadow: 0 4px 14px rgba(99,102,241,0.4);
+  }
+  
+  .main-content {
+    margin-left: 260px;
+    margin-top: 60px;  
+    flex-grow: 1;
+    padding: 30px;
+    background-color: var(--content-bg);
+    min-height: 100vh;
+    transition: var(--transition);
+  }
+
+  .sidebar {
+    top: 60px;
+  }
+  
+  .main-content .card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    margin-bottom: 25px;
+    padding: 25px;
+    transition: var(--transition);
+  }
+  
+  .main-content .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  }
+  
+  .main-content table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+  }
+  
+  .main-content th, 
+  .main-content td {
+    padding: 12px 15px;
+    text-align: left;
+  }
+  
+  .main-content th {
+    background-color: var(--primary-color);
+    color: #fff;
+  }
+  
+  .main-content tr:nth-child(even) {
+    background-color: #f3f4f6;
+  }
+  
+  .main-content tr:hover {
+    background-color: #e0e7ff;
+  }
+  
