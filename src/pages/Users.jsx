@@ -19,29 +19,50 @@ export default function Users() {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 5;
 
+  // ✅ Fetch users with error handling
   const fetchUsers = async () => {
-    const res = await api.get("/users");
-    setUsers(res.data);
+    try {
+      const res = await api.get("/users");
+      setUsers(res.data);
+    } catch (err) {
+      console.error("Error fetching users:", err);
+      alert("Failed to fetch users. Please try again later.");
+    }
   };
 
   useEffect(() => {
     fetchUsers();
   }, []);
 
+  // ✅ Handle form submission with error handling
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.username || !form.email || !form.password) return;
-    await api.post("/users", form);
-    setForm({ username: "", email: "", password: "", phone: "", is_admin: false });
-    fetchUsers();
+
+    try {
+      await api.post("/users", form);
+      setForm({ username: "", email: "", password: "", phone: "", is_admin: false });
+      fetchUsers();
+    } catch (err) {
+      console.error("Error adding user:", err);
+      alert("Failed to add user. Please check your input or try again later.");
+    }
   };
 
+  // ✅ Handle delete with error handling
   const handleDelete = async (id) => {
     if (!window.confirm("Delete this user?")) return;
-    await api.delete(`/users/${id}`);
-    fetchUsers();
+
+    try {
+      await api.delete(`/users/${id}`);
+      fetchUsers();
+    } catch (err) {
+      console.error("Error deleting user:", err);
+      alert("Failed to delete user. Please try again later.");
+    }
   };
 
+  // 🔍 Filtering and pagination
   const filtered = users.filter(
     (u) =>
       u.username.toLowerCase().includes(search.toLowerCase()) ||
@@ -114,7 +135,11 @@ export default function Users() {
       <Card className="p-3 shadow-sm border-0">
         <div className="d-flex justify-content-between align-items-center mb-3">
           <h5 className="fw-semibold">User List</h5>
-          <SearchFilter value={search} onChange={setSearch} placeholder="Search by username or email..." />
+          <SearchFilter
+            value={search}
+            onChange={setSearch}
+            placeholder="Search by username or email..."
+          />
         </div>
 
         <Table striped hover responsive className="align-middle">
@@ -146,7 +171,11 @@ export default function Users() {
                     )}
                   </td>
                   <td>
-                    <Button size="sm" variant="outline-danger" onClick={() => handleDelete(u.id)}>
+                    <Button
+                      size="sm"
+                      variant="outline-danger"
+                      onClick={() => handleDelete(u.id)}
+                    >
                       <FaTrashAlt />
                     </Button>
                   </td>
@@ -160,7 +189,6 @@ export default function Users() {
               </tr>
             )}
           </tbody>
-
         </Table>
 
         <div className="d-flex justify-content-center mt-3">
