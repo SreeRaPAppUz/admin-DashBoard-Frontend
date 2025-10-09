@@ -7,22 +7,29 @@ import './Products.css';
 
 export default function Products() {
   const [products, setProducts] = useState([]);
-  const [form, setForm] = useState({ id: null, name: '', description: '', price: '', stock: '', image: null });
+  const [form, setForm] = useState({ id: null, name: '', description: '', price: '', stock: 0, image: null });
   const [preview, setPreview] = useState(null);
   const [search, setSearch] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 15;
 
+  // Dynamic backend URL
+  const BACKEND_URL = import.meta.env.VITE_API_URL.replace('/api', '');
+
   const fetchProducts = async () => {
-    const res = await api.get('/products');
-    setProducts(res.data);
+    try {
+      const res = await api.get('/products');
+      setProducts(res.data);
+    } catch (err) {
+      console.error('Error fetching products:', err);
+    }
   };
 
   useEffect(() => { fetchProducts(); }, []);
 
   const handleChange = e => {
     const { name, value, files } = e.target;
-    if (name === 'image') {
+    if (name === 'image' && files?.length > 0) {
       setForm({ ...form, image: files[0] });
       setPreview(URL.createObjectURL(files[0]));
     } else {
@@ -32,33 +39,44 @@ export default function Products() {
 
   const handleSubmit = async e => {
     e.preventDefault();
-    const formData = new FormData();
-    formData.append('name', form.name);
-    formData.append('description', form.description);
-    formData.append('price', form.price);
-    formData.append('stock', form.stock || 0);
-    if (form.image) formData.append('image', form.image);
+    try {
+      const formData = new FormData();
+      formData.append('name', form.name);
+      formData.append('description', form.description);
+      formData.append('price', form.price);
+      formData.append('stock', form.stock || 0);
+      if (form.image) formData.append('image', form.image);
 
-    if (form.id) {
-      await api.put(`/products/${form.id}`, formData, { headers: { 'Content-Type': 'multipart/form-data' } });
-    } else {
-      await api.post('/products', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
+      if (form.id) {
+        await api.put(`/products/${form.id}`, formData, { headers: { 'Content-Type': 'multipart/form-data' } });
+      } else {
+        await api.post('/products', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
+      }
+
+      setForm({ id: null, name: '', description: '', price: '', stock: 0, image: null });
+      setPreview(null);
+      setCurrentPage(1);
+      fetchProducts();
+    } catch (err) {
+      console.error('Error saving product:', err);
+      alert('Failed to save product. Please try again.');
     }
-
-    setForm({ id: null, name: '', description: '', price: '', stock: 0, image: null });
-    setPreview(null);
-    fetchProducts();
   };
 
   const handleEdit = product => {
     setForm({ ...product, image: null });
-    setPreview(product.image ? `${api}/uploads/${product.image}` : null);
+    setPreview(product.image ? `${BACKEND_URL}/uploads/${product.image}` : null);
   };
 
   const handleDelete = async id => {
     if (!window.confirm('Delete this product?')) return;
-    await api.delete(`/products/${id}`);
-    fetchProducts();
+    try {
+      await api.delete(`/products/${id}`);
+      fetchProducts();
+    } catch (err) {
+      console.error('Error deleting product:', err);
+      alert('Failed to delete product.');
+    }
   };
 
   const filtered = products.filter(p => p.name.toLowerCase().includes(search.toLowerCase()));
@@ -167,7 +185,7 @@ export default function Products() {
                   <td>
                     {p.image && (
                       <Image
-                        src={`http://localhost:5000/uploads/${p.image}`}
+                        src={`${BACKEND_URL}/uploads/${p.image}`}
                         width="50"
                         height="50"
                         rounded
@@ -193,7 +211,6 @@ export default function Products() {
               </tr>
             )}
           </tbody>
-
         </Table>
 
         <div className="d-flex justify-content-center mt-3">
