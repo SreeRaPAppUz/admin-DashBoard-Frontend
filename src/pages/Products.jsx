@@ -52,7 +52,7 @@ export default function Products() {
 
   const handleEdit = product => {
     setForm({ ...product, image: null });
-    setPreview(product.image ? `http://localhost:5000/uploads/${product.image}` : null);
+    setPreview(product.image ? `${api}/uploads/${product.image}` : null);
   };
 
   const handleDelete = async id => {
